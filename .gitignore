@@ -1,0 +1,25 @@
+# Python / venv
+venv/
+venv2/
+__pycache__/
+*.pyc
+
+# Local env (the dummy sample_project/.env fixture stays tracked)
+.env
+!sample_project/.env
+
+# Logs & runtime output
+logs/
+*.log
+smoke_results.txt
+full_test_results.txt
+
+# Backup dirs created by the write tools
+.codex-relay-backups/
+.gemini-hands-backups/
+
+# Owner-only deployment config (real tunnel UUIDs/hostnames, machine paths)
+deploy/
+
+# OS noise
+.DS_Store
