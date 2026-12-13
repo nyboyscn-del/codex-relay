@@ -269,15 +269,35 @@ The design defaults to **deny**:
 
 ## E2E evidence
 
-E2E evidence: TBD — end-to-end verification (Dot taking over a real local
-project through the plugin) has not been recorded yet. The local smoke/full
-tests cover the server itself; the Dot-side takeover will be documented here
-once it has actually been run and observed.
+Verified end to end on 2026-12-13 (ChatGPT Plus account, Windows local
+project, named tunnel):
+
+- **Real quota exhaustion, not simulated.** Baseline usage read before the
+  test: 5-hour Codex/Work limit at **0% remaining**, weekly at 27%.
+- **Plugin mounting worked on Plus.** ChatGPT Plugins → Add custom MCP
+  server → no-auth endpoint → Create as a plugin. Tool discovery listed all
+  five tools — Write: `batch_edit_files`, `run_command`; Read: `list_tree`,
+  `read_file`, `search_text`. No Developer mode toggle was needed, and the
+  write tools were not plan-gated on this account.
+- **Dot took over and finished the task.** Given a seeded project with an
+  unimplemented function and a failing test, and explicitly forbidden from
+  creating or continuing any Work/Codex task, Dot used only the plugin
+  tools: read the spec, edited the code, ran the test suite
+  (`ALL_TESTS_PASSED`), checked the diff, and committed a single file.
+  Fifteen tool calls over about two minutes; no confirmation prompts
+  appeared in the Dot conversation, and the activity panel showed no new
+  Work/Codex task.
+- **Independently re-checked.** The commit, clean working tree, and test
+  result were verified directly on disk; the server audit log gained
+  exactly those fifteen calls, with a pre-write backup recorded.
+- **Codex pool untouched.** Usage re-read afterwards: 5-hour limit still
+  0% remaining, weekly still 27% — identical to baseline.
 
 ## Known limitations
 
-- **Write-tool plan gating is unverified per account.** See caveat 3 above;
-  your Plugins page is the source of truth.
+- **Write-tool plan gating varies per account.** Verified working on one
+  Plus account (see E2E evidence); see caveat 3 above — your Plugins page
+  is the source of truth for your account.
 - **Dot's allowance is a temporary expansion.** See caveat 2 above; do not
   plan around it as a permanent or unlimited pool.
 - **Random tunnel URLs change every run.** A `trycloudflare.com` URL is
@@ -303,7 +323,6 @@ layer here. That is also why this server still accepts the legacy
 
 ## Roadmap
 
-- **Record real E2E evidence** of a Dot takeover and replace the TBD above.
 - **OAuth 2.1 PKCE + DCR** for real authentication instead of tunnel-URL secrecy.
 - **Named-tunnel guide** with a persistent hostname so the plugin URL is stable.
 

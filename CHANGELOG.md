@@ -50,10 +50,13 @@ layer instead of dispatching Work/Codex tasks against the exhausted pool.
 - No-auth mode: tunnel-URL secrecy is the only barrier. Short-lived tunnels
   only; see the README security warnings.
 
-### Known gaps
+### Verified
 
-- E2E evidence (Dot taking over a real project through the plugin) is TBD
-  and will be recorded in the README once actually run and observed.
+- E2E takeover run on 2026-12-13: with the 5-hour Codex/Work limit at 0%
+  remaining, Dot took over a seeded local project through the plugin
+  (15 tool calls, tests passing, single-file commit, no Work/Codex task
+  created, usage percentages unchanged afterwards). See the README's
+  E2E evidence section.
 
 ### Provenance
 
